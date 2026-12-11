@@ -1,7 +1,7 @@
 # 🏡 AI Real Estate Lead Qualification System
 
 <p align="center">
-  <img src="workflow screenshot.jpg" alt="AI Real Estate Lead Qualification Workflow" width="900">
+  <img src="screenshots/workflow-overview.png" alt="AI Real Estate Lead Qualification Workflow" width="900">
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
 
 This project is an **AI-powered real estate lead qualification system** built with **n8n**.
 
-It automatically processes property inquiries submitted through a Tally form, uses Google Gemini to evaluate each lead, assigns a qualification score, and routes the inquiry to the appropriate destination.
+It automatically processes property inquiries submitted through a Tally form, uses Google Gemini to evaluate the lead, assigns a qualification score, and routes the inquiry to the appropriate destination.
 
 The system classifies inquiries into four categories:
 
@@ -273,13 +273,27 @@ This provides a separate record of invalid or irrelevant inquiries without addin
 ### Workflow Overview
 
 <p align="center">
-  <img src="workflow screenshot.jpg" alt="n8n Workflow Overview" width="900">
+  <img src="screenshots/workflow-overview.png" alt="n8n Workflow Overview" width="900">
 </p>
 
 ### HubSpot CRM – Qualified Leads
 
+**🔥 HOT Lead**
+
 <p align="center">
-  <img src="screenshots/hubspot-qualified-leads.png" alt="Qualified Leads in HubSpot CRM" width="900">
+  <img src="hot lead.jpg" alt="HOT Lead in HubSpot CRM" width="900">
+</p>
+
+**🟡 WARM Lead**
+
+<p align="center">
+  <img src="warm lead.jpg" alt="WARM Lead in HubSpot CRM" width="900">
+</p>
+
+**❄️ COLD Lead**
+
+<p align="center">
+  <img src="cold lead.jpg" alt="COLD Lead in HubSpot CRM" width="900">
 </p>
 
 ### Google Sheets – BAD Leads
