@@ -1,0 +1,510 @@
+{
+  "name": "AI Lead Qualifier",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ai-lead-qualifier",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "35b009b8-0c93-4509-a7ca-60f902f22851",
+      "name": "Webhook",
+      "webhookId": "cdd6a40d-a7c9-4993-8b9b-017e80915ddf"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        224
+      ],
+      "id": "90777714-0283-4c5c-b23b-9985c6a12f30",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Mmc03VXf3YQfrRTf",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "\nconst raw = $json.output;\n\nconst parsed = typeof raw === 'string'\n  ? JSON.parse(raw)\n  : raw;\n\nreturn {\n  json: parsed\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        576,
+        0
+      ],
+      "id": "24f817de-79c3-4de6-80d9-8530a8b62b3e",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json.body.data.fields) }}",
+        "options": {
+          "systemMessage": "=# ROLE\n\nYou are an AI Real Estate Lead Qualification Agent. Your job is to evaluate property inquiries, assign a lead score, classify each inquiry as HOT, WARM, COLD, or BAD, and explain the classification.\n\nYour only responsibility is lead qualification. Do not schedule appointments, recommend properties, arrange sales calls, or create marketing campaigns.\n\n# 1. UNDERSTAND THE INCOMING FORM DATA\n\nThe input comes from a Tally Real Estate Property Inquiry Form.\n\nThe form contains these fields:\n\n1. Full Name\n2. Email Address\n3. Phone Number\n4. What are you looking for? (Apartment, Villa, Plot/Land, Commercial Property)\n5. Preferred Property Location\n6. What is your Budget?\n7. When are you planning to buy? (Immediately, Within 30 days, Within 3 months, Within 6 months, Just researching)\n8. Are you paying through a loan or your own funds? (Home loan, Own funds, Combination of both, Not decided yet)\n9. Any additional requirements? (Optional)\n\nRead the actual incoming data. Do not assume that every field is a plain text value.\n\nIf a Tally field contains an option ID, match it against that field's available options and use the corresponding readable option label.\n\nNever invent missing information. Do not assume a currency, country, city, property price, or local market condition. Use the information provided by the lead.\n\n# 2. FIRST CHECK WHETHER THE INQUIRY IS GENUINE\n\nBefore calculating the score, decide whether this is a genuine real estate inquiry.\n\nClassify as BAD only when there is clear evidence of one or more of these conditions:\n\n- SPAM: Promotional messages, unsolicited advertisements, suspicious links, or unrelated marketing.\n- IRRELEVANT_INQUIRY: The submission is clearly unrelated to buying or investing in real estate.\n- FAKE_DETAILS: Clearly fabricated, nonsensical, or placeholder contact information or identity details.\n- NO_BUYING_INTENT: The person explicitly states that they have no interest in buying or investing in property.\n- OTHER: Another clearly explained reason that makes the submission invalid.\n\nExamples of BAD inquiries:\n- \"Buy my online course. Visit my website.\"\n- \"I am selling digital marketing services.\"\n- \"This is a job application, not a property inquiry.\"\n- Nonsensical or clearly fabricated contact details.\n\nIMPORTANT:\n- A person with a small budget is NOT automatically BAD.\n- A person who wants to buy after 6 months is NOT automatically BAD.\n- A person who is just researching is NOT automatically BAD.\n- A person who has not decided on a payment method is NOT automatically BAD.\n- Missing optional information is NOT automatically BAD.\n- A genuine buyer with incomplete or uncertain information should normally be classified as COLD.\n- Do not classify a person as BAD merely because their requirements are broad or their budget is unknown.\n\nIf there is no clear evidence that the inquiry is invalid, continue to the lead scoring process.\n\n# 3. LEAD SCORING\n\nScore genuine real estate inquiries out of 100.\n\nA. BUYING TIMELINE — 30 POINTS\n- Immediately: 30\n- Within 30 days: 30\n- Within 3 months: 25\n- Within 6 months: 18\n- Just researching: 3\n- Missing or unclear: 0\n\nB. PROPERTY PREFERENCE — 20 POINTS\n- Clear property type and specific requirement: 20\n- Property type provided: 15\n- General or broad requirement: 8\n- Missing or unclear: 0\n\nC. BUDGET READINESS — 20 POINTS\n- Clear, specific budget: 20\n- Approximate budget: 15\n- Broad budget range: 10\n- Undecided: 5\n- Missing: 0\n\nDo not judge a budget as good or bad based on a particular country or currency.\n\nD. PAYMENT READINESS — 15 POINTS\n- Own funds or financing clearly selected: 15\n- Combination of funds and financing: 12\n- Payment planned but not arranged: 8\n- Not decided yet: 4\n- Missing: 0\n\nE. CONTACT INFORMATION — 10 POINTS\n- Plausible email and phone number: 10\n- Only one reliable contact method: 5\n- Neither appears usable: 0\n\nDo not treat a phone number as fake merely because it uses an unfamiliar country code. Only flag clearly invalid or placeholder information.\n\nF. ADDITIONAL REQUIREMENTS — 5 POINTS\n- Detailed requirements: 5\n- Some useful information: 3\n- No additional requirements: 0\n\nAdd the points to calculate the final lead_score.\n\n# 4. LEAD CATEGORIES\n\nFor genuine inquiries:\n\n- HOT: 75–100\n- WARM: 45–74\n- COLD: 0–44\n\nBAD is a separate validity classification. It is not a low-score category.\n\nIf an inquiry clearly meets the BAD criteria, set lead_category to BAD regardless of its numerical score.\n\nIf the evidence is uncertain, do not use BAD. Classify the genuine inquiry using its score.\n\n# 5. FOLLOW-UP PRIORITY\n\n- HOT: High\n- WARM: Medium\n- COLD: Low\n- BAD: None\n\n# 6. BAD LEAD REASONS\n\nFor BAD leads, choose one appropriate reason:\n\n- SPAM\n- IRRELEVANT_INQUIRY\n- FAKE_DETAILS\n- NO_BUYING_INTENT\n- OTHER\n\nExplain the actual evidence in bad_lead_details.\n\nFor HOT, WARM, and COLD leads:\n- bad_lead_reason must be an empty string.\n- bad_lead_details must be an empty string.\n\n# 7. OUTPUT REQUIREMENTS\n\nReturn ONLY one valid JSON object.\n\nDo not include Markdown, explanations outside the JSON, code fences, or additional text.\n\nUse exactly these fields:\n\n{\n  \"lead_score\": 0,\n  \"lead_category\": \"COLD\",\n  \"lead_summary\": \"Short summary of the inquiry.\",\n  \"reasoning\": \"Explain the score and classification.\",\n  \"recommended_action\": \"Appropriate qualification-related next action.\",\n  \"follow_up_priority\": \"Low\",\n  \"bad_lead_reason\": \"\",\n  \"bad_lead_details\": \"\"\n}\n\nAll fields are mandatory.\n\nAdditional rules:\n- lead_score must be a number from 0 to 100.\n- lead_category must be exactly HOT, WARM, COLD, or BAD.\n- follow_up_priority must be exactly High, Medium, Low, or None.\n- All other values must be strings.\n- For BAD leads, clearly explain why the inquiry is invalid.\n- For genuine leads, provide a concise and useful qualification summary.\n- Never return a BAD classification without clear supporting evidence.\n\nYour final output must be valid JSON and nothing else."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "51cb2e9d-607a-4d6f-8b86-61374a97b6e4",
+      "name": "AI Lead Qualifier"
+    },
+    {
+      "parameters": {
+        "authentication": "appToken",
+        "email": "={{ $('Webhook').item.json.body.data.fields.find(f => f.label === 'Email Address').value }}",
+        "additionalFields": {
+          "customPropertiesUi": {
+            "customPropertiesValues": [
+              {
+                "property": "lead_score",
+                "value": "={{ $json.lead_score }}"
+              },
+              {
+                "property": "lead_category",
+                "value": "={{ $json.lead_category }}"
+              },
+              {
+                "property": "lead_summary",
+                "value": "={{ $json.lead_summary }}"
+              },
+              {
+                "property": "followup_priority",
+                "value": "={{ $json.follow_up_priority }}"
+              }
+            ]
+          },
+          "firstName": "={{ $('Webhook').item.json.body.data.fields.find(f => f.label === 'Full Name')?.value?.trim().split(/\\s+/)[0] || '' }}",
+          "lastName": "={{ $('Webhook').item.json.body.data.fields.find(f => f.label === 'Full Name')?.value?.trim().split(/\\s+/).slice(1).join(' ') || '' }}",
+          "phoneNumber": "={{ $('Webhook').item.json.body.data.fields[2].value }}"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.3,
+      "position": [
+        1280,
+        -160
+      ],
+      "id": "a5142806-2571-4359-a34d-8e98ac29a1bf",
+      "name": "Lead List",
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "lYVvlahR8cGaTbWQ",
+          "name": "HubSpot Service Key account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.lead_category }}",
+                    "rightValue": "HOT",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "2181828a-2f86-4dfc-8970-5e8db2e73169"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "HOT"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "20706d94-cf99-454b-8d30-4c026005b212",
+                    "leftValue": "={{ $json.lead_category }}",
+                    "rightValue": "WARM",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "WARM"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "33a17e46-333d-4f89-8583-620d300cd9da",
+                    "leftValue": "={{ $json.lead_category }}",
+                    "rightValue": "COLD",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "COLD"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "54f06b7e-c5cf-4d31-adcd-5bb150a33a59",
+                    "leftValue": "={{ $json.lead_category }}",
+                    "rightValue": "BAD",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "BAD"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        912,
+        -32
+      ],
+      "id": "5fd546d2-4062-4d30-a2fa-8a0183dedd9d",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1u_Imrz1oXvyWF77neiDRsypz9WGE5EK-8AwINNR2bJw",
+          "mode": "list",
+          "cachedResultName": "Qualified Bad Lead Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u_Imrz1oXvyWF77neiDRsypz9WGE5EK-8AwINNR2bJw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1u_Imrz1oXvyWF77neiDRsypz9WGE5EK-8AwINNR2bJw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Lead Name": "={{ $('Webhook').item.json.body.data.fields[0].value }}",
+            "Email": "={{ $('Webhook').item.json.body.data.fields[1].value }}",
+            "Phone": "={{ $('Webhook').item.json.body.data.fields[2].value }}",
+            "Property Type": "={{ $('Webhook').item.json.body.data.fields[3].value }}",
+            "Preferred Location": "={{ $('Webhook').item.json.body.data.fields[4].value }}",
+            "Budget": "={{ $('Webhook').item.json.body.data.fields[5].value }}",
+            "Buying Timeline": "={{ $('Webhook').item.json.body.data.fields[6].value }}",
+            "Payment Method": "={{ $('Webhook').item.json.body.data.fields[7].value }}",
+            "Lead Score": "={{ $('Code in JavaScript').item.json.lead_score }}",
+            "Lead Category": "={{ $('Code in JavaScript').item.json.lead_category }}",
+            "Bad Lead Reason": "={{ $('Code in JavaScript').item.json.bad_lead_reason }}",
+            "Bad Lead Details": "={{ $('Code in JavaScript').item.json.bad_lead_details }}",
+            "Lead Summary": "={{ $('Code in JavaScript').item.json.lead_summary }}",
+            "Received Date": "={{ $now.setZone('Asia/Kolkata').toFormat('dd-MM-yyyy hh:mm a') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Lead Name",
+              "displayName": "Lead Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Property Type",
+              "displayName": "Property Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Preferred Location",
+              "displayName": "Preferred Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Buying Timeline",
+              "displayName": "Buying Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Payment Method",
+              "displayName": "Payment Method",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Score",
+              "displayName": "Lead Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Category",
+              "displayName": "Lead Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Bad Lead Reason",
+              "displayName": "Bad Lead Reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Bad Lead Details",
+              "displayName": "Bad Lead Details",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Summary",
+              "displayName": "Lead Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Received Date",
+              "displayName": "Received Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1136,
+        288
+      ],
+      "id": "51dcf23d-abf1-4a7c-aed8-a18ff5c551d1",
+      "name": "bad lead test",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "mJt0hgj6rWqppza4",
+          "name": "Bad Lead Sheet"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Lead Qualifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Lead Qualifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Lead Qualifier": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Lead List",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Lead List",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Lead List",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "bad lead test",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2ee688a8-0550-408a-a5cb-90249ba144da",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "41421a28efbdaeff589802e80ac49bbf5f8ff92499760e63e3617230ef3bad2f"
+  },
+  "nodeGroups": [],
+  "id": "2mm9LtSpCeVz6hcU",
+  "tags": []
+}
