@@ -1,6 +1,8 @@
 # 🏡 AI Real Estate Lead Qualification System
 
-\<p align="center">   \<img src="workflow screenshot.jpg" alt="AI Real Estate Lead Qualification Workflow" width="850"> \</p>
+\<p align="center">
+&#x20; \<img src="workflow screenshot.jpg" alt="AI Real Estate Lead Qualification Workflow" width="850">
+\</p>
 
 \<p align="center">   An AI-powered real estate lead qualification and routing system built with n8n, Google Gemini, Tally, HubSpot CRM, and Google Sheets. \</p>
 
@@ -99,9 +101,7 @@ Each genuine inquiry is evaluated using six qualification criteria.
 
 ### 1. Complete Workflow
 
-\<p align="center">
-&#x20; \<img src="workflow screenshot.jpg" alt="Complete n8n Workflow" width="900">
-\</p>
+\<p align="center">   \<img src="workflow screenshot.jpg" alt="Complete n8n Workflow" width="900"> \</p>
 
 ### 2. HOT Lead in HubSpot CRM
 
@@ -205,7 +205,7 @@ By combining AI-based analysis with automated CRM routing, the system reduces ma
 
 ## 📌 Project Status
 
-\<badge color="success">Completed\</badge>
+**Completed**
 
 The core workflow has been implemented and tested for all four lead categories:
 
