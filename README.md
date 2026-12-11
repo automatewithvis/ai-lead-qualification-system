@@ -1,7 +1,7 @@
 # 🏡 AI Real Estate Lead Qualification System
 
 <p align="center">
-  <img src="screenshots/workflow-screenshot.jpg" alt="AI Real Estate Lead Qualification Workflow" width="900">
+  <img src="workflow screenshot.jpg" alt="AI Real Estate Lead Qualification Workflow" width="900">
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
 
 This project is an **AI-powered real estate lead qualification system** built with **n8n**.
 
-It automatically processes property inquiries submitted through a Tally form, uses Google Gemini to evaluate the lead, assigns a qualification score, and routes the inquiry to the appropriate destination.
+It automatically processes property inquiries submitted through a Tally form, uses Google Gemini to evaluate each lead, assigns a qualification score, and routes the inquiry to the appropriate destination.
 
 The system classifies inquiries into four categories:
 
@@ -273,7 +273,7 @@ This provides a separate record of invalid or irrelevant inquiries without addin
 ### Workflow Overview
 
 <p align="center">
-  <img src="screenshots/workflow-overview.png" alt="n8n Workflow Overview" width="900">
+  <img src="workflow screenshot.jpg" alt="n8n Workflow Overview" width="900">
 </p>
 
 ### HubSpot CRM – Qualified Leads
