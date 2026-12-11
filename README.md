@@ -1,57 +1,99 @@
 # 🏡 AI Real Estate Lead Qualification System
 
 \<p align="center">
-&#x20; \<img src="workflow screenshot.jpg" alt="AI Real Estate Lead Qualification Workflow" width="850">
+&#x20; \<img src="workflow screenshot.jpg" alt="AI Real Estate Lead Qualification System" width="850">
 \</p>
 
-\<p align="center">   An AI-powered real estate lead qualification and routing system built with n8n, Google Gemini, Tally, HubSpot CRM, and Google Sheets. \</p>
+\<p align="center">
+&#x20; \<strong>An AI-powered real estate lead qualification and routing system built with n8n, Google Gemini, Tally, HubSpot CRM, and Google Sheets.\</strong>
+\</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/n8n-Automation-orange](https://img.shields.io/badge/n8n-Automation-orange)" alt="n8n">   \<img src="[https://img.shields.io/badge/Google%20Gemini-AI-blue](https://img.shields.io/badge/Google%20Gemini-AI-blue)" alt="Google Gemini">   \<img src="[https://img.shields.io/badge/Tally-Forms-purple](https://img.shields.io/badge/Tally-Forms-purple)" alt="Tally">   \<img src="[https://img.shields.io/badge/HubSpot-CRM-orange](https://img.shields.io/badge/HubSpot-CRM-orange)" alt="HubSpot">   \<img src="[https://img.shields.io/badge/Google%20Sheets-Data%20Storage-green](https://img.shields.io/badge/Google%20Sheets-Data%20Storage-green)" alt="Google Sheets"> \</p>
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/n8n-Automation-FF6D5A?style=for-the-badge&logo=n8n&logoColor=white](https://img.shields.io/badge/n8n-Automation-FF6D5A?style=for-the-badge\&logo=n8n\&logoColor=white)" alt="n8n">
+&#x20; \<img src="[https://img.shields.io/badge/Google%20Gemini-AI-4285F4?style=for-the-badge&logo=google&logoColor=white](https://img.shields.io/badge/Google%20Gemini-AI-4285F4?style=for-the-badge\&logo=google\&logoColor=white)" alt="Google Gemini">
+&#x20; \<img src="[https://img.shields.io/badge/Tally-Forms-7C3AED?style=for-the-badge&logoColor=white](https://img.shields.io/badge/Tally-Forms-7C3AED?style=for-the-badge\&logoColor=white)" alt="Tally">
+&#x20; \<img src="[https://img.shields.io/badge/HubSpot-CRM-FF7A59?style=for-the-badge&logo=hubspot&logoColor=white](https://img.shields.io/badge/HubSpot-CRM-FF7A59?style=for-the-badge\&logo=hubspot\&logoColor=white)" alt="HubSpot">
+&#x20; \<img src="[https://img.shields.io/badge/Google%20Sheets-Data%20Storage-34A853?style=for-the-badge&logo=googlesheets&logoColor=white](https://img.shields.io/badge/Google%20Sheets-Data%20Storage-34A853?style=for-the-badge\&logo=googlesheets\&logoColor=white)" alt="Google Sheets">
+\</p>
 
 ---
 
-## 📌 Overview
+## ✨ Overview
 
-The **AI Real Estate Lead Qualification System** automates the process of collecting, analyzing, scoring, and categorizing real estate inquiries.
+This project is an **AI-powered real estate lead qualification and routing system** built with **n8n**.
 
-When a potential buyer submits a property inquiry through a Tally form, the workflow receives the information through an n8n webhook. Google Gemini analyzes the submitted details and evaluates the lead based on buying timeline, property preference, budget, payment readiness, contact information, and additional requirements.
+It automatically collects property inquiries through a Tally form, analyzes them using Google Gemini, assigns a qualification score, and categorizes each inquiry into HOT, WARM, COLD, or BAD.
 
-Based on the AI-generated qualification result, the system automatically routes the lead:
+The system automatically routes genuine property inquiries to HubSpot CRM while storing BAD or irrelevant leads separately in Google Sheets.
 
-- **HOT, WARM, and COLD leads** are stored in HubSpot CRM.
-- **BAD leads** are stored separately in Google Sheets.
+### 🎯 What it can do
 
-This helps organize genuine property inquiries while keeping irrelevant or invalid submissions out of the CRM.
+- 📝 Collect property inquiries through Tally
+- 🧠 Analyze inquiries using Google Gemini
+- 📊 Calculate lead qualification scores from 0 to 100
+- 🔥 Identify HOT leads
+- 🌤️ Identify WARM leads
+- ❄️ Identify COLD leads
+- 🚫 Detect BAD, spam, or irrelevant inquiries
+- 🔀 Automatically route leads using an n8n Switch node
+- 🏢 Create or update HOT, WARM, and COLD contacts in HubSpot
+- 📄 Store BAD leads separately in Google Sheets
+- ⚡ Automate the entire qualification workflow with n8n
 
-## 🏗️ System Architecture
+---
+
+## 🏗️ Architecture
 
 ```mermaid
 flowchart TD
-    A["Tally Property Inquiry Form"] --> B["n8n Webhook"]
-    B --> C["AI Agent"]
-    C --> D["Google Gemini"]
-    D --> E["JavaScript Code Node"]
-    E --> F{"Switch: Lead Category"}
-    F -->|HOT| G["HubSpot CRM"]
-    F -->|WARM| G
-    F -->|COLD| G
-    F -->|BAD| H["Google Sheets"]
+    A["📝 Tally Property Inquiry Form"] --> B["🔗 n8n Webhook"]
+
+    B --> C["🤖 AI Agent"]
+    C --> D["🧠 Google Gemini"]
+
+    D --> E["💻 JavaScript Code Node"]
+    E --> F{"🔀 Switch: Lead Category"}
+
+    F -->|🔥 HOT| G["🏢 HubSpot CRM"]
+    F -->|🌤️ WARM| G
+    F -->|❄️ COLD| G
+
+    F -->|🚫 BAD| H["📄 Google Sheets"]
+
+    style A stroke-width:2px
+    style C stroke-width:3px
+    style F stroke-width:2px
 ```
 
-## ✨ Features
+---
 
-- **Automated Lead Collection:** Collects property inquiries through a Tally form.
-- **AI-Powered Qualification:** Uses Google Gemini to analyze submitted information.
-- **Lead Scoring:** Assigns a score between 0 and 100 based on defined qualification criteria.
-- **Lead Categorization:** Classifies inquiries as HOT, WARM, COLD, or BAD.
-- **Automated CRM Integration:** Sends HOT, WARM, and COLD leads to HubSpot.
-- **Separate BAD Lead Storage:** Stores BAD leads in Google Sheets instead of HubSpot.
-- **Structured AI Output:** Uses JavaScript to parse the AI-generated JSON response.
-- **Automated Routing:** Uses an n8n Switch node to direct leads to the correct destination.
+## 🚀 Features
 
-## 📊 Lead Scoring System
+### 📝 Automated Lead Collection
 
-Each genuine inquiry is evaluated using six qualification criteria.
+The system uses a **Tally property inquiry form** to collect information from potential buyers.
+
+The form collects:
+
+- Full Name
+- Email Address
+- Phone Number
+- Property Type
+- Preferred Property Location
+- Budget
+- Buying Timeline
+- Payment Method
+- Additional Requirements
+
+The submitted information is automatically sent to n8n through a POST webhook.
+
+---
+
+### 🧠 AI-Powered Lead Qualification
+
+The AI Agent uses **Google Gemini** to analyze the submitted property inquiry.
+
+It evaluates the lead based on six qualification criteria:
 
 | Qualification Criteria  | Maximum Score |
 | ----------------------- | ------------: |
@@ -63,126 +105,280 @@ Each genuine inquiry is evaluated using six qualification criteria.
 | Additional Requirements |             5 |
 | **Total**               |       **100** |
 
-### Lead Categories
+The AI generates structured JSON containing:
 
-| Lead Category |                   Score Range | Destination   |
-| ------------- | ----------------------------: | ------------- |
-| HOT           |                        75–100 | HubSpot CRM   |
-| WARM          |                         45–74 | HubSpot CRM   |
-| COLD          |                          0–44 | HubSpot CRM   |
-| BAD           | Invalid or irrelevant inquiry | Google Sheets |
+- Lead Score
+- Lead Category
+- Lead Summary
+- Reasoning
+- Recommended Action
+- Follow-up Priority
+- BAD Lead Reason
+- BAD Lead Details
 
-**Note:** BAD is a separate validity classification, not simply a low-scoring lead. A genuine buyer with a low score is still categorized as COLD. BAD is reserved for clearly irrelevant, spam, fake, or explicitly non-buying inquiries.
+---
 
-## 🔄 Workflow Process
+### 📊 Lead Scoring and Categorization
 
-1. **Lead Submission:** A potential buyer submits the Tally real estate property inquiry form.
-2. **Webhook Trigger:** n8n receives the submitted form data through a POST webhook.
-3. **AI Analysis:** The AI Agent sends the inquiry details to Google Gemini for qualification.
-4. **Lead Scoring:** Gemini evaluates the inquiry and generates a score, category, summary, reasoning, and recommended action.
-5. **JSON Processing:** A JavaScript Code node parses the AI response into structured data.
-6. **Lead Routing:** The Switch node checks the lead category and selects the appropriate route.
-7. **CRM Storage:** HOT, WARM, and COLD leads are created or updated in HubSpot.
-8. **BAD Lead Storage:** BAD leads are recorded separately in Google Sheets.
+The system categorizes genuine property inquiries according to their qualification score.
 
-## 🧰 Tech Stack
+| Lead Category |                   Score Range | Description                          |
+| ------------- | ----------------------------: | ------------------------------------ |
+| 🔥 HOT        |                        75–100 | High-priority potential buyers       |
+| 🌤️ WARM      |                         45–74 | Potential buyers requiring follow-up |
+| ❄️ COLD       |                          0–44 | Genuine buyers with lower readiness  |
+| 🚫 BAD        | Invalid or irrelevant inquiry | Spam, fake, or non-buying inquiries  |
 
-| Technology    | Purpose                                    |
-| ------------- | ------------------------------------------ |
-| n8n           | Workflow automation                        |
-| Google Gemini | AI-powered lead analysis and qualification |
-| Tally         | Property inquiry form                      |
-| HubSpot CRM   | Storage of HOT, WARM, and COLD leads       |
-| Google Sheets | Separate storage for BAD leads             |
-| JavaScript    | Parsing and processing AI-generated JSON   |
-| Webhooks      | Connecting Tally with n8n                  |
+**Important:** BAD is a separate validity classification, not simply a low-scoring lead. A genuine buyer with a low score is categorized as COLD rather than BAD.
+
+---
+
+### 🔀 Automated Lead Routing
+
+An n8n **Switch node** checks the AI-generated lead category and automatically sends each lead to the correct destination.
+
+```text
+             AI Qualification
+                    |
+                    ▼
+             Switch Node
+                    |
+       ┌────────────┴────────────┐
+       │                         │
+   HOT / WARM / COLD            BAD
+       │                         │
+       ▼                         ▼
+   HubSpot CRM              Google Sheets
+```
+
+- HOT leads → HubSpot CRM
+- WARM leads → HubSpot CRM
+- COLD leads → HubSpot CRM
+- BAD leads → Google Sheets
+
+BAD leads are not sent to HubSpot.
+
+---
+
+### 🏢 HubSpot CRM Integration
+
+The system uses HubSpot's **Create or Update Contact** action to store qualified property inquiries.
+
+It sends:
+
+- HOT leads
+- WARM leads
+- COLD leads
+
+This allows genuine property inquiries to be organized in one CRM platform.
+
+---
+
+### 📄 Google Sheets BAD Lead Storage
+
+BAD leads are stored separately in Google Sheets instead of HubSpot CRM.
+
+The spreadsheet stores information such as:
+
+- Lead Name
+- Email
+- Phone
+- Property Type
+- Preferred Location
+- Budget
+- Buying Timeline
+- Payment Method
+- Lead Score
+- Lead Category
+- BAD Lead Reason
+- BAD Lead Details
+- Lead Summary
+- Received Date
+
+This keeps irrelevant and invalid inquiries separate from genuine property leads.
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology        | Purpose                                    |
+| ----------------- | ------------------------------------------ |
+| **n8n**           | Workflow automation                        |
+| **Google Gemini** | AI-powered lead analysis and qualification |
+| **Tally**         | Property inquiry form                      |
+| **HubSpot CRM**   | Storage of HOT, WARM, and COLD leads       |
+| **Google Sheets** | Separate storage for BAD leads             |
+| **JavaScript**    | Parsing AI-generated JSON                  |
+| **Webhooks**      | Connecting Tally with n8n                  |
+| **ngrok**         | Exposing local n8n webhooks for testing    |
+
+---
+
+## 🔄 Workflow
+
+```text
+             ┌──────────────────────┐
+             │     Tally Form       │
+             │  Property Inquiry   │
+             └──────────┬───────────┘
+                        │
+                        ▼
+             ┌──────────────────────┐
+             │     n8n Webhook      │
+             └──────────┬───────────┘
+                        │
+                        ▼
+             ┌──────────────────────┐
+             │      AI Agent        │
+             └──────────┬───────────┘
+                        │
+                        ▼
+             ┌──────────────────────┐
+             │   Google Gemini      │
+             │  Lead Qualification  │
+             └──────────┬───────────┘
+                        │
+                        ▼
+             ┌──────────────────────┐
+             │  JavaScript Code     │
+             │    JSON Parsing      │
+             └──────────┬───────────┘
+                        │
+                        ▼
+             ┌──────────────────────┐
+             │     Switch Node      │
+             │  Lead Categorization │
+             └──────────┬───────────┘
+                        │
+              ┌─────────┴─────────┐
+              │                   │
+              ▼                   ▼
+       HOT / WARM / COLD         BAD
+              │                   │
+              ▼                   ▼
+       ┌──────────────┐    ┌──────────────┐
+       │   HubSpot    │    │ Google Sheets│
+       │     CRM      │    │  BAD Leads   │
+       └──────────────┘    └──────────────┘
+```
+
+---
 
 ## 📸 Project Screenshots
 
-### 1. Complete Workflow
+The following screenshots demonstrate the workflow and its lead-routing results.
 
-\<p align="center">   \<img src="workflow screenshot.jpg" alt="Complete n8n Workflow" width="900"> \</p>
+### 1. Complete n8n Workflow
+
+\<p align="center">   \<img src="workflow screenshot.jpg" alt="Complete AI Real Estate Lead Qualification Workflow" width="900"> \</p>
 
 ### 2. HOT Lead in HubSpot CRM
 
-\<p align="center">
-&#x20; \<img src="hot lead.jpg" alt="HOT Lead in HubSpot CRM" width="850">
-\</p>
+\<p align="center">   \<img src="hot lead.jpg" alt="HOT Lead Stored in HubSpot CRM" width="850"> \</p>
 
 ### 3. WARM Lead in HubSpot CRM
 
-\<p align="center">
-&#x20; \<img src="warm lead.jpg" alt="WARM Lead in HubSpot CRM" width="850">
-\</p>
+\<p align="center">   \<img src="warm lead.jpg" alt="WARM Lead Stored in HubSpot CRM" width="850"> \</p>
 
 ### 4. COLD Lead in HubSpot CRM
 
-\<p align="center">
-&#x20; \<img src="cold lead.jpg" alt="COLD Lead in HubSpot CRM" width="850">
-\</p>
+\<p align="center">   \<img src="cold lead.jpg" alt="COLD Lead Stored in HubSpot CRM" width="850"> \</p>
 
 ### 5. BAD Leads in Google Sheets
 
-\<p align="center">
-&#x20; \<img src="bad lead.jpg" alt="BAD Leads Stored in Google Sheets" width="850">
-\</p>
+\<p align="center">   \<img src="bad lead.jpg" alt="BAD Leads Stored in Google Sheets" width="850"> \</p>
 
-## ⚙️ Setup and Configuration
+---
 
-Follow these steps to configure the project:
+## ⚙️ Setup
 
-1. **Create a Tally Form**
+### 1. Install n8n
 
-   - Create a real estate property inquiry form.
-   - Include fields for name, email, phone, property type, location, budget, buying timeline, payment method, and additional requirements.
+Set up a self-hosted n8n instance.
 
-2. **Configure n8n**
+### 2. Create the Tally Form
 
-   - Create a new workflow.
-   - Add a Webhook node with the POST method.
-   - Connect the Tally form to the webhook.
+Create a real estate property inquiry form with the required buyer information fields.
 
-3. **Configure Google Gemini**
+### 3. Configure the required credentials
 
-   - Add the Google Gemini Chat Model to the AI Agent.
-   - Configure the AI Agent with the lead qualification instructions and scoring criteria.
+Connect:
 
-4. **Process the AI Response**
+- Google Gemini
+- HubSpot CRM
+- Google Sheets
 
-   - Add a JavaScript Code node.
-   - Parse the AI-generated JSON response into structured fields.
+Configure the Tally webhook to send form submissions to n8n.
 
-5. **Configure Lead Routing**
+### 4. Import the workflow
 
-   - Add a Switch node.
-   - Create four routing conditions: HOT, WARM, COLD, and BAD.
+Import the exported n8n workflow JSON file into your n8n instance.
 
-6. **Connect HubSpot CRM**
+### 5. Configure the AI Agent
 
-   - Configure HubSpot credentials in n8n.
-   - Set up the Create or Update Contact action for HOT, WARM, and COLD leads.
+- Connect the Google Gemini Chat Model.
+- Add the lead qualification instructions.
+- Configure the scoring criteria.
+- Define the required JSON response fields.
 
-7. **Connect Google Sheets**
+### 6. Configure lead routing
 
-   - Configure Google Sheets credentials in n8n.
-   - Set up an Append Row action for BAD leads.
-   - Map the lead information and AI qualification details to the spreadsheet columns.
+Set up the Switch node with four conditions:
 
-8. **Test and Activate**
+- HOT
+- WARM
+- COLD
+- BAD
 
-   - Test all four lead categories.
-   - Verify that HOT, WARM, and COLD leads reach HubSpot.
-   - Verify that BAD leads reach Google Sheets.
-   - Activate the workflow and configure the production webhook URL.
+Connect the appropriate outputs to HubSpot and Google Sheets.
+
+### 7. Configure environment-specific settings
+
+Update:
+
+- Google Gemini credentials
+- HubSpot credentials
+- Google Sheets credentials
+- Webhook configuration
+- Spreadsheet column mappings
+
+### 8. Test the workflow
+
+Test all four lead categories and verify:
+
+```text
+Tally Form
+    ↓
+n8n Webhook
+    ↓
+AI Agent
+    ↓
+Google Gemini
+    ↓
+JavaScript JSON Parsing
+    ↓
+Switch Node
+    │
+    ├── HOT  → HubSpot CRM
+    ├── WARM → HubSpot CRM
+    ├── COLD → HubSpot CRM
+    └── BAD  → Google Sheets
+```
+
+---
 
 ## 🔐 Security
 
-- Store API keys and credentials securely in n8n credentials.
-- Never upload private API keys, access tokens, or credentials to GitHub.
-- Keep sensitive configuration files out of version control.
-- Use a `.gitignore` file to exclude sensitive files.
+Never commit API keys, OAuth secrets, passwords, webhook secrets, or private credentials to GitHub.
 
-Example `.gitignore`:
+Use:
+
+- n8n credentials
+- Environment variables
+- Secure API key storage
+- `.gitignore`
+
+Example:
 
 ```gitignore
 .env
@@ -190,36 +386,53 @@ Example `.gitignore`:
 credentials.json
 ```
 
+Before uploading the exported workflow JSON, inspect it and remove any sensitive values.
+
+---
+
 ## 🎯 Project Goal
 
 The goal of this project is to demonstrate how AI and workflow automation can simplify real estate lead qualification.
 
-By combining AI-based analysis with automated CRM routing, the system reduces manual lead evaluation and helps organize property inquiries more efficiently.
+Instead of manually reviewing every property inquiry, the system uses Google Gemini to analyze buyer information, calculate qualification scores, categorize leads, and automatically route them to the appropriate storage platform.
 
-## 🚀 Future Improvements
+It demonstrates how AI agents, APIs, CRM integrations, and workflow automation can work together to improve lead management.
 
-- Email notifications for newly qualified HOT leads.
-- Improved lead qualification prompts and scoring accuracy.
-- Enhanced reporting and lead analytics.
-- Additional CRM and communication platform integrations.
+---
+
+## 🔮 Future Improvements
+
+- 📧 Email notifications for newly qualified HOT leads
+- 📊 Lead qualification analytics dashboard
+- 📈 Improved scoring accuracy
+- 🔍 More advanced spam and invalid lead detection
+- 🔗 Additional CRM integrations
+- 📄 Automated lead reports
+- ⚡ Improved workflow performance and error handling
+
+---
 
 ## 📌 Project Status
 
-**Completed**
+**Status:** ✅ Completed
 
 The core workflow has been implemented and tested for all four lead categories:
 
-- HOT → HubSpot CRM
-- WARM → HubSpot CRM
-- COLD → HubSpot CRM
-- BAD → Google Sheets
+- 🔥 HOT → HubSpot CRM
+- 🌤️ WARM → HubSpot CRM
+- ❄️ COLD → HubSpot CRM
+- 🚫 BAD → Google Sheets
+
+---
 
 ## 👨‍💻 Author
 
 **Vishnu S.R.**
 
-Building practical AI automation systems with n8n, AI agents, APIs, and modern AI tools.
+Building practical AI automation systems with **n8n, AI agents, APIs, and modern AI tools**.
 
 ---
 
-⭐ If you find this project useful, consider giving the repository a star!
+\<p align="center">
+&#x20; ⭐ If you find this project interesting, consider giving it a star!
+\</p>
