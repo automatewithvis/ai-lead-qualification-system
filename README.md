@@ -1,7 +1,7 @@
 # 🏡 AI Real Estate Lead Qualification System
 
 <p align="center">
-  <img src="screenshots/workflow-overview.png" alt="AI Real Estate Lead Qualification Workflow" width="900">
+  <img src="screenshots/workflow-screenshot.jpg" alt="AI Real Estate Lead Qualification Workflow" width="900">
 </p>
 
 <p align="center">
