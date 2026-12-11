@@ -1,20 +1,18 @@
 # 🏡 AI Real Estate Lead Qualification System
 
-\<p align="center">
-&#x20; \<img src="workflow screenshot.jpg" alt="AI Real Estate Lead Qualification System" width="850">
-\</p>
+![AI Real Estate Lead Qualification Workflow](workflow%20screenshot.jpg)
 
-\<p align="center">
-&#x20; \<strong>An AI-powered real estate lead qualification and routing system built with n8n, Google Gemini, Tally, HubSpot CRM, and Google Sheets.\</strong>
-\</p>
+<p align="center">
+  **An AI-powered real estate lead qualification and routing system built with n8n, Google Gemini, Tally, HubSpot CRM, and Google Sheets.**
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/n8n-Automation-FF6D5A?style=for-the-badge&logo=n8n&logoColor=white](https://img.shields.io/badge/n8n-Automation-FF6D5A?style=for-the-badge\&logo=n8n\&logoColor=white)" alt="n8n">
-&#x20; \<img src="[https://img.shields.io/badge/Google%20Gemini-AI-4285F4?style=for-the-badge&logo=google&logoColor=white](https://img.shields.io/badge/Google%20Gemini-AI-4285F4?style=for-the-badge\&logo=google\&logoColor=white)" alt="Google Gemini">
-&#x20; \<img src="[https://img.shields.io/badge/Tally-Forms-7C3AED?style=for-the-badge&logoColor=white](https://img.shields.io/badge/Tally-Forms-7C3AED?style=for-the-badge\&logoColor=white)" alt="Tally">
-&#x20; \<img src="[https://img.shields.io/badge/HubSpot-CRM-FF7A59?style=for-the-badge&logo=hubspot&logoColor=white](https://img.shields.io/badge/HubSpot-CRM-FF7A59?style=for-the-badge\&logo=hubspot\&logoColor=white)" alt="HubSpot">
-&#x20; \<img src="[https://img.shields.io/badge/Google%20Sheets-Data%20Storage-34A853?style=for-the-badge&logo=googlesheets&logoColor=white](https://img.shields.io/badge/Google%20Sheets-Data%20Storage-34A853?style=for-the-badge\&logo=googlesheets\&logoColor=white)" alt="Google Sheets">
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/n8n-Automation-FF6D5A?style=for-the-badge&logo=n8n&logoColor=white" alt="n8n">
+  <img src="https://img.shields.io/badge/Google%20Gemini-AI-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Google Gemini">
+  <img src="https://img.shields.io/badge/Tally-Forms-7C3AED?style=for-the-badge&logoColor=white" alt="Tally">
+  <img src="https://img.shields.io/badge/HubSpot-CRM-FF7A59?style=for-the-badge&logo=hubspot&logoColor=white" alt="HubSpot">
+  <img src="https://img.shields.io/badge/Google%20Sheets-Data%20Storage-34A853?style=for-the-badge&logo=googlesheets&logoColor=white" alt="Google Sheets">
+</p>
 
 ---
 
@@ -59,10 +57,6 @@ flowchart TD
     F -->|❄️ COLD| G
 
     F -->|🚫 BAD| H["📄 Google Sheets"]
-
-    style A stroke-width:2px
-    style C stroke-width:3px
-    style F stroke-width:2px
 ```
 
 ---
@@ -95,15 +89,15 @@ The AI Agent uses **Google Gemini** to analyze the submitted property inquiry.
 
 It evaluates the lead based on six qualification criteria:
 
-| Qualification Criteria  | Maximum Score |
-| ----------------------- | ------------: |
-| Buying Timeline         |            30 |
-| Property Preference     |            20 |
-| Budget Readiness        |            20 |
-| Payment Readiness       |            15 |
-| Contact Information     |            10 |
-| Additional Requirements |             5 |
-| **Total**               |       **100** |
+| Qualification Criteria | Maximum Score |
+|---|---:|
+| Buying Timeline | 30 |
+| Property Preference | 20 |
+| Budget Readiness | 20 |
+| Payment Readiness | 15 |
+| Contact Information | 10 |
+| Additional Requirements | 5 |
+| **Total** | **100** |
 
 The AI generates structured JSON containing:
 
@@ -122,12 +116,12 @@ The AI generates structured JSON containing:
 
 The system categorizes genuine property inquiries according to their qualification score.
 
-| Lead Category |                   Score Range | Description                          |
-| ------------- | ----------------------------: | ------------------------------------ |
-| 🔥 HOT        |                        75–100 | High-priority potential buyers       |
-| 🌤️ WARM      |                         45–74 | Potential buyers requiring follow-up |
-| ❄️ COLD       |                          0–44 | Genuine buyers with lower readiness  |
-| 🚫 BAD        | Invalid or irrelevant inquiry | Spam, fake, or non-buying inquiries  |
+| Lead Category | Score Range | Description |
+|---|---:|---|
+| 🔥 HOT | 75–100 | High-priority potential buyers |
+| 🌤️ WARM | 45–74 | Potential buyers requiring follow-up |
+| ❄️ COLD | 0–44 | Genuine buyers with lower readiness |
+| 🚫 BAD | Invalid or irrelevant inquiry | Spam, fake, or non-buying inquiries |
 
 **Important:** BAD is a separate validity classification, not simply a low-scoring lead. A genuine buyer with a low score is categorized as COLD rather than BAD.
 
@@ -201,16 +195,16 @@ This keeps irrelevant and invalid inquiries separate from genuine property leads
 
 ## 🛠️ Tech Stack
 
-| Technology        | Purpose                                    |
-| ----------------- | ------------------------------------------ |
-| **n8n**           | Workflow automation                        |
+| Technology | Purpose |
+|---|---|
+| **n8n** | Workflow automation |
 | **Google Gemini** | AI-powered lead analysis and qualification |
-| **Tally**         | Property inquiry form                      |
-| **HubSpot CRM**   | Storage of HOT, WARM, and COLD leads       |
-| **Google Sheets** | Separate storage for BAD leads             |
-| **JavaScript**    | Parsing AI-generated JSON                  |
-| **Webhooks**      | Connecting Tally with n8n                  |
-| **ngrok**         | Exposing local n8n webhooks for testing    |
+| **Tally** | Property inquiry form |
+| **HubSpot CRM** | Storage of HOT, WARM, and COLD leads |
+| **Google Sheets** | Separate storage for BAD leads |
+| **JavaScript** | Parsing AI-generated JSON |
+| **Webhooks** | Connecting Tally with n8n |
+| **ngrok** | Exposing local n8n webhooks for testing |
 
 ---
 
@@ -270,23 +264,23 @@ The following screenshots demonstrate the workflow and its lead-routing results.
 
 ### 1. Complete n8n Workflow
 
-\<p align="center">   \<img src="workflow screenshot.jpg" alt="Complete AI Real Estate Lead Qualification Workflow" width="900"> \</p>
+![Complete AI Real Estate Lead Qualification Workflow](workflow%20screenshot.jpg)
 
 ### 2. HOT Lead in HubSpot CRM
 
-\<p align="center">   \<img src="hot lead.jpg" alt="HOT Lead Stored in HubSpot CRM" width="850"> \</p>
+![HOT Lead Stored in HubSpot CRM](hot%20lead.jpg)
 
 ### 3. WARM Lead in HubSpot CRM
 
-\<p align="center">   \<img src="warm lead.jpg" alt="WARM Lead Stored in HubSpot CRM" width="850"> \</p>
+![WARM Lead Stored in HubSpot CRM](warm%20lead.jpg)
 
 ### 4. COLD Lead in HubSpot CRM
 
-\<p align="center">   \<img src="cold lead.jpg" alt="COLD Lead Stored in HubSpot CRM" width="850"> \</p>
+![COLD Lead Stored in HubSpot CRM](cold%20lead.jpg)
 
 ### 5. BAD Leads in Google Sheets
 
-\<p align="center">   \<img src="bad lead.jpg" alt="BAD Leads Stored in Google Sheets" width="850"> \</p>
+![BAD Leads Stored in Google Sheets](bad%20lead.jpg)
 
 ---
 
@@ -300,7 +294,7 @@ Set up a self-hosted n8n instance.
 
 Create a real estate property inquiry form with the required buyer information fields.
 
-### 3. Configure the required credentials
+### 3. Configure the Required Credentials
 
 Connect:
 
@@ -310,7 +304,7 @@ Connect:
 
 Configure the Tally webhook to send form submissions to n8n.
 
-### 4. Import the workflow
+### 4. Import the Workflow
 
 Import the exported n8n workflow JSON file into your n8n instance.
 
@@ -321,7 +315,7 @@ Import the exported n8n workflow JSON file into your n8n instance.
 - Configure the scoring criteria.
 - Define the required JSON response fields.
 
-### 6. Configure lead routing
+### 6. Configure Lead Routing
 
 Set up the Switch node with four conditions:
 
@@ -332,7 +326,7 @@ Set up the Switch node with four conditions:
 
 Connect the appropriate outputs to HubSpot and Google Sheets.
 
-### 7. Configure environment-specific settings
+### 7. Configure Environment-Specific Settings
 
 Update:
 
@@ -342,7 +336,7 @@ Update:
 - Webhook configuration
 - Spreadsheet column mappings
 
-### 8. Test the workflow
+### 8. Test the Workflow
 
 Test all four lead categories and verify:
 
@@ -433,6 +427,4 @@ Building practical AI automation systems with **n8n, AI agents, APIs, and modern
 
 ---
 
-\<p align="center">
-&#x20; ⭐ If you find this project interesting, consider giving it a star!
-\</p>
+⭐ If you find this project interesting, consider giving it a star!
