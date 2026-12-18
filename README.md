@@ -1,9 +1,9 @@
-# 🏡 AI Real Estate Lead Qualification System
+# 🏡 AI HVAC Lead Qualification System
 
-![AI Real Estate Lead Qualification Workflow](workflow%20screenshot.jpg)
+![AI HVAC Lead Qualification Workflow](workflow%20screenshot.jpg)
 
 <p align="center">
-  **An AI-powered real estate lead qualification and routing system built with n8n, Google Gemini, Tally, HubSpot CRM, and Google Sheets.**
+  **An AI-powered HVAC lead qualification and routing system built with n8n, Google Gemini, Tally, HubSpot CRM, and Google Sheets.**
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 
 ## ✨ Overview
 
-This project is an **AI-powered real estate lead qualification and routing system** built with **n8n**.
+This project is an **AI-powered HVAC lead qualification and routing system** built with **n8n**.
 
 It automatically collects property inquiries through a Tally form, analyzes them using Google Gemini, assigns a qualification score, and categorizes each inquiry into HOT, WARM, COLD, or BAD.
 
@@ -264,7 +264,7 @@ The following screenshots demonstrate the workflow and its lead-routing results.
 
 ### 1. Complete n8n Workflow
 
-![Complete AI Real Estate Lead Qualification Workflow](workflow%20screenshot.jpg)
+![Complete AI HVAC Lead Qualification Workflow](workflow%20screenshot.jpg)
 
 ### 2. HOT Lead in HubSpot CRM
 
@@ -292,7 +292,7 @@ Set up a self-hosted n8n instance.
 
 ### 2. Create the Tally Form
 
-Create a real estate property inquiry form with the required buyer information fields.
+Create a HVAC property inquiry form with the required buyer information fields.
 
 ### 3. Configure the Required Credentials
 
@@ -386,7 +386,7 @@ Before uploading the exported workflow JSON, inspect it and remove any sensitive
 
 ## 🎯 Project Goal
 
-The goal of this project is to demonstrate how AI and workflow automation can simplify real estate lead qualification.
+The goal of this project is to demonstrate how AI and workflow automation can simplify HVAC lead qualification.
 
 Instead of manually reviewing every property inquiry, the system uses Google Gemini to analyze buyer information, calculate qualification scores, categorize leads, and automatically route them to the appropriate storage platform.
 
